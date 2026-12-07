@@ -1,0 +1,48 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.png"><title>Votera</title><meta name="robots" content="noindex">
+<style>
+.card{margin:18px 0;padding:24px;border-radius:22px;background:linear-gradient(150deg,rgba(255,122,26,.18),#17171B 65%);border:1px solid rgba(255,122,26,.4);text-align:center}
+.title{font-size:22px;font-weight:800;margin:6px 0 14px}
+.lbl{color:#A3A3AD;font-size:13px;margin-top:6px}
+.code{font-size:34px;font-weight:800;letter-spacing:4px;color:#FF7A1A;margin:6px 0 10px}
+.note{color:#D2D2D8;font-size:14px;line-height:1.5;margin:8px 0 16px}
+.btn{display:block;margin:10px 0;padding:14px;border-radius:999px;font-weight:800;text-decoration:none;text-align:center}
+.primary{background:#FF7A1A;color:#0C0C0E}
+.ghost{border:1px solid #3A3A42;color:#F4F3EE}
+.muted{color:#A3A3AD}
+</style></head><body><main><header><img src="logo.png" alt=""><a href="index.html">Votera</a></header>
+<div class="card" id="card"><p class="muted">…</p></div>
+<footer>Votera · <a href="gizlilik.html">Gizlilik</a> · <a href="mailto:votera.destek@gmail.com">votera.destek@gmail.com</a></footer></main>
+<script>
+// Davet sayfası: ?k=KOD. Kodu gösterir; uygulama yüklüyse votera://davet/KOD ile açar (kod kendiliğinden yazılır).
+// Google Play'e çıkınca indirme bağlantısı Play mağazasına referrer=ref%3DKOD ile gidecek (Install Referrer).
+(function () {
+  var URL = 'https://zvasocgmsrumdhnbtbqz.supabase.co';
+  var KEY = 'sb_publishable_JdDW3ziux_gKexnNlVve0Q_i1OOVHTI';   // yayınlanabilir (herkese açık) anahtar
+  var APK = 'https://expo.dev/artifacts/eas/bj5lpIQ-IdbXwCQDysAIxP-ftxmrjDM2zkRXckvZu6c.apk';
+  var W = {"tr": {"title": "Votera daveti", "by": "@{u} seni Votera’ya davet ediyor", "gen": "Votera’ya davet edildin", "code": "Davet kodun", "note": "Kaydolurken bu kodu gir. Uygulama yüklüyse “Votera’da aç”a dokun, kod kendiliğinden yazılır.", "open": "Votera’da aç", "get": "Uygulamayı indir (Android)", "bad": "Bu davet bağlantısı geçersiz."}, "en": {"title": "Votera invite", "by": "@{u} is inviting you to Votera", "gen": "You’re invited to Votera", "code": "Your invite code", "note": "Enter this code when you sign up. If the app is installed, tap “Open in Votera” and the code fills in automatically.", "open": "Open in Votera", "get": "Download the app (Android)", "bad": "This invite link is not valid."}, "de": {"title": "Votera-Einladung", "by": "@{u} lädt dich zu Votera ein", "gen": "Du bist zu Votera eingeladen", "code": "Dein Einladungscode", "note": "Gib diesen Code bei der Registrierung ein. Ist die App installiert, tippe auf „In Votera öffnen“ – der Code wird automatisch eingetragen.", "open": "In Votera öffnen", "get": "App herunterladen (Android)", "bad": "Dieser Einladungslink ist ungültig."}, "ru": {"title": "Приглашение в Votera", "by": "@{u} приглашает вас в Votera", "gen": "Вас пригласили в Votera", "code": "Ваш код приглашения", "note": "Введите этот код при регистрации. Если приложение установлено, нажмите «Открыть в Votera» — код подставится сам.", "open": "Открыть в Votera", "get": "Скачать приложение (Android)", "bad": "Эта ссылка-приглашение недействительна."}, "ja": {"title": "Voteraへの招待", "by": "@{u}さんがあなたをVoteraに招待しています", "gen": "Voteraに招待されました", "code": "あなたの招待コード", "note": "登録時にこのコードを入力してください。アプリがインストール済みなら「Voteraで開く」をタップするとコードが自動入力されます。", "open": "Voteraで開く", "get": "アプリをダウンロード（Android）", "bad": "この招待リンクは無効です。"}, "ar": {"title": "دعوة إلى Votera", "by": "@{u} يدعوك إلى Votera", "gen": "أنت مدعو إلى Votera", "code": "رمز دعوتك", "note": "أدخل هذا الرمز عند التسجيل. إذا كان التطبيق مثبتًا، اضغط «افتح في Votera» وسيُكتب الرمز تلقائيًا.", "open": "افتح في Votera", "get": "تنزيل التطبيق (Android)", "bad": "رابط الدعوة هذا غير صالح."}, "hi": {"title": "Votera निमंत्रण", "by": "@{u} आपको Votera पर बुला रहे हैं", "gen": "आपको Votera पर बुलाया गया है", "code": "आपका निमंत्रण कोड", "note": "साइन अप करते समय यह कोड डालें। अगर ऐप इंस्टॉल है तो \"Votera में खोलें\" पर टैप करें, कोड अपने आप भर जाएगा।", "open": "Votera में खोलें", "get": "ऐप डाउनलोड करें (Android)", "bad": "यह निमंत्रण लिंक मान्य नहीं है।"}, "es": {"title": "Invitación a Votera", "by": "@{u} te invita a Votera", "gen": "Te invitaron a Votera", "code": "Tu código de invitación", "note": "Ingresa este código al registrarte. Si tienes la app instalada, toca “Abrir en Votera” y el código se completa solo.", "open": "Abrir en Votera", "get": "Descargar la app (Android)", "bad": "Este enlace de invitación no es válido."}, "pt": {"title": "Convite para a Votera", "by": "@{u} está te convidando para a Votera", "gen": "Você foi convidado para a Votera", "code": "Seu código de convite", "note": "Insira este código ao se cadastrar. Se o app estiver instalado, toque em “Abrir na Votera” e o código é preenchido sozinho.", "open": "Abrir na Votera", "get": "Baixar o app (Android)", "bad": "Este link de convite não é válido."}, "id": {"title": "Undangan Votera", "by": "@{u} mengundangmu ke Votera", "gen": "Kamu diundang ke Votera", "code": "Kode undanganmu", "note": "Masukkan kode ini saat mendaftar. Jika aplikasi sudah terpasang, ketuk “Buka di Votera” dan kode akan terisi otomatis.", "open": "Buka di Votera", "get": "Unduh aplikasi (Android)", "bad": "Tautan undangan ini tidak valid."}, "fr": {"title": "Invitation Votera", "by": "@{u} t’invite sur Votera", "gen": "Tu es invité sur Votera", "code": "Ton code d’invitation", "note": "Saisis ce code à l’inscription. Si l’app est installée, touche « Ouvrir dans Votera » et le code se remplit tout seul.", "open": "Ouvrir dans Votera", "get": "Télécharger l’app (Android)", "bad": "Ce lien d’invitation n’est pas valide."}, "az": {"title": "Votera dəvəti", "by": "@{u} səni Votera-ya dəvət edir", "gen": "Votera-ya dəvət olundun", "code": "Dəvət kodun", "note": "Qeydiyyat zamanı bu kodu daxil et. Tətbiq yüklüdürsə, “Votera-da aç” düyməsinə toxun, kod özü yazılacaq.", "open": "Votera-da aç", "get": "Tətbiqi yüklə (Android)", "bad": "Bu dəvət linki etibarsızdır."}, "it": {"title": "Invito a Votera", "by": "@{u} ti invita su Votera", "gen": "Sei stato invitato su Votera", "code": "Il tuo codice di invito", "note": "Inserisci questo codice quando ti iscrivi. Se l’app è installata, tocca “Apri in Votera” e il codice si compila da solo.", "open": "Apri in Votera", "get": "Scarica l’app (Android)", "bad": "Questo link di invito non è valido."}, "nl": {"title": "Votera-uitnodiging", "by": "@{u} nodigt je uit voor Votera", "gen": "Je bent uitgenodigd voor Votera", "code": "Je uitnodigingscode", "note": "Voer deze code in bij het aanmelden. Is de app geïnstalleerd, tik dan op “Openen in Votera” en de code wordt vanzelf ingevuld.", "open": "Openen in Votera", "get": "App downloaden (Android)", "bad": "Deze uitnodigingslink is ongeldig."}};
+  var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  var t = W[lang] || W.en;
+  document.documentElement.lang = W[lang] ? lang : 'en';
+  if (lang === 'ar') document.documentElement.dir = 'rtl';
+  document.title = t.title;
+  var card = document.getElementById('card');
+  var k = (new URLSearchParams(location.search).get('k') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function show(inviter) {
+    card.innerHTML = '<div class="title">' + esc(inviter ? t.by.replace('{u}', inviter) : t.gen) + '</div>' +
+      '<div class="lbl">' + esc(t.code) + '</div><div class="code">' + esc(k) + '</div>' +
+      '<p class="note">' + esc(t.note) + '</p>' +
+      '<a class="btn primary" href="votera://davet/' + encodeURIComponent(k) + '">' + esc(t.open) + '</a>' +
+      '<a class="btn ghost" href="' + APK + '">' + esc(t.get) + '</a>';
+  }
+  if (!k) { card.innerHTML = '<p class="muted">' + esc(t.bad) + '</p>'; return; }
+  fetch(URL + '/rest/v1/rpc/public_invite', {
+    method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_code: k })
+  }).then(function (r) { return r.json(); }).then(function (rows) {
+    var p = Array.isArray(rows) ? rows[0] : null;
+    if (!p || !p.valid) { card.innerHTML = '<p class="muted">' + esc(t.bad) + '</p>'; return; }
+    show(p.inviter);
+  }).catch(function () { show(null); });
+})();
+</script></body></html>
