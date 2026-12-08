@@ -1,0 +1,31 @@
+# Test APK'sını kalıcı adrese koyar.
+# Expo'daki derleme dosyaları bir süre sonra silinir; bu iş APK'yı indirip bu deponun "android-latest" sürümüne yükler.
+# Sabit indirme adresi: https://github.com/votera-app/votera-app.github.io/releases/download/android-latest/votera.apk
+name: APK'yı kalıcı adrese koy
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "Expo derleme dosyasının adresi (https://expo.dev/artifacts/eas/....apk)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: APK'yı indir
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+        run: |
+          case "$APK_URL" in https://expo.dev/artifacts/eas/*.apk) ;; *) echo "::error::Yalnızca Expo APK adresi kabul edilir"; exit 1;; esac
+          curl -fL --retry 3 -o votera.apk "$APK_URL"
+          ls -l votera.apk
+          head -c 2 votera.apk | grep -q PK || { echo "::error::İnen dosya APK değil"; exit 1; }
+      - name: Sürüme yükle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view android-latest >/dev/null 2>&1 || gh release create android-latest --title "Votera Android (test)" --notes "Votera test sürümü. Kurduktan sonra yeni sürümler uygulamaya kendiliğinden gelir."
+          gh release upload android-latest votera.apk --clobber
